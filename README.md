@@ -2,7 +2,7 @@
 
 **The Commander life tracker that does the counting.** A free, zero-install life tracker for **Magic: The Gathering Commander (EDH)**, built for **one tablet lying flat in the middle of the table**.
 
-It handles life, commander damage, commander tax, the monarch, and eliminations for 2–4 players. Each seat can show its commander's card art and color identity, and finished games go into a match history you can export and import.
+It handles life, commander damage, commander tax, the monarch, and eliminations for 2–4 players. Four players can sit three different ways around the tablet, and **Simple mode** strips every seat down to a big white life total on black when that's all you need. Each seat can show its commander's card art and color identity, and finished games go into a match history you can export and import.
 
 No app store, no account, no build step. Open `app/index.html` and play.
 
@@ -25,6 +25,8 @@ No app store, no account, no build step. Open `app/index.html` and play.
 
 - [Why Urza's Abacus?](#why-urzas-abacus)
 - [Features](#features)
+  - [Four-player layouts](#four-player-layouts): Ends, Sides, Around
+  - [Simple mode](#simple-mode): life totals only, white on black
 - [Quick start](#quick-start)
 - [How to use it at the table](#how-to-use-it-at-the-table)
 - [Controls at a glance](#controls-at-a-glance)
@@ -51,6 +53,8 @@ Most life counters track a number per player. A Commander pod needs more than th
 - **Your commander, on your seat.** Pick your commander and its art becomes your background, with its color identity shown as mana pips. Your seat is named after it everywhere.
 - **The monarch and commander tax.** Both are tracked on the card, so nobody has to remember.
 - **Built for a shared device.** Seats on the far side are rotated so everyone reads their own total, and the controls sit in the middle where everyone can reach them.
+- **Seats that match your table.** Four players can sit at the ends, along the sides, or one on each side of the tablet.
+- **Simple when you want it.** One tap hides everything but the life totals, white on black, and one more brings it all back.
 - **A record of your pod.** Every logged game keeps names, commanders, final life, tax, the monarch, and the winner.
 
 ---
@@ -64,10 +68,10 @@ Most life counters track a number per player. A Commander pod needs more than th
   - **2P:** face to face, one at each end.
   - **3P:** two seats at the top, one full-width seat at the bottom.
   - **4P:** three layouts to match how your pod sits (below).
-- **Center control bar.** 2P / 3P / 4P, Reset, Log Game, and History sit on the line where the seats meet. Each card leaves room for it, so it never covers a name or button.
+- **Center control bar.** 2P / 3P / 4P, Reset, Clear Commanders, Log Game, History, and Simple sit on the line where the seats meet. Each card leaves room for it, so it never covers a name or button.
 
 ### Four-player layouts
-Tap **4P** to choose how the four seats face the table. Your choice is remembered on that tablet: next time, **4P** goes straight to it. Tap **4P** again while in a four-player game to switch.
+Tap **4P** to choose how the four seats face the table. The first time, a chooser opens above the center bar with a small diagram of each layout. Your choice is remembered on that tablet: next time, **4P** goes straight to it. To switch, tap **4P** again during a four-player game and pick another layout. Tapping anywhere outside the chooser closes it without changing anything.
 
 | Layout | Where players sit | Best for |
 |---|---|---|
@@ -93,6 +97,7 @@ In **Sides** and **Around**, the center bar turns to lie along the middle seam, 
 - Everyone starts at **40**.
 - **Tap anywhere on the right half** of the life area to gain 1, and **anywhere on the left half** to lose 1. That includes tapping on the number itself. Faint `−` and `+` marks show which side is which.
 - On rotated seats, "right" is the player's own right.
+- In [Simple mode](#simple-mode), the seat splits top and bottom instead: top gains, bottom loses.
 - The number is large (up to 96px) and scales with the card so it never crowds the tap areas.
 - Fast tapping doesn't trigger the browser's double-tap zoom.
 - Life can go below zero.
@@ -142,10 +147,27 @@ In **Sides** and **Around**, the center bar turns to lie along the middle seam, 
 - Names, commanders, and the layout stay, so the same pod can start the next game right away.
 
 ### Simple mode
-- **Simple** on the center bar turns every seat into just its life total: a big white number on black, nothing else.
-- Tap the **top half** of a seat to gain 1 life and the **bottom half** to lose 1. Seats still face their players in every layout.
-- Everything else is only hidden. Tap **Simple** again and commanders, damage, tax and names are all still there. **Clear Commanders** is hidden while Simple is on.
-- The tablet remembers whether Simple was on.
+For casual games, or when the pod only wants life totals: tap **Simple** on the center bar (next to **History**) and every seat becomes one big white number on black.
+
+| | Full cards | Simple |
+|---|---|---|
+| Life total | Tap the right half to gain 1, the left half to lose 1 | Tap the **top half** of the seat to gain 1, the **bottom half** to lose 1 |
+| Shown on each seat | Name, commander art or land, life, tax, color pips, monarch, Lore, I'm Dead, commander damage | Life total only |
+| Center bar | All buttons | All buttons except **Clear Commanders** |
+| Layouts | 2P, 3P, and the three 4P layouts | The same, with every seat still facing its player |
+
+- "Top" means the top as that player sees it, so it works the same on upside-down and sideways seats.
+- **Nothing is cleared.** Commanders, damage, tax, the monarch and names are only hidden. Tap **Simple** again and they're all back.
+- **Log Game** works as usual and records everything, including commanders and damage from before Simple was turned on.
+- The tablet remembers whether Simple was on, so it opens the same way next time.
+
+<p align="center">
+  <img src="images/screenshots/simple-4p-ends.jpg" alt="Simple mode, 4P Ends layout: four white life totals on black" width="250">
+  &nbsp;
+  <img src="images/screenshots/simple-4p-sides.jpg" alt="Simple mode, 4P Sides layout: life totals turned to face each long side" width="250">
+  &nbsp;
+  <img src="images/screenshots/simple-4p-around.jpg" alt="Simple mode, 4P Around layout: one life total on each side" width="250">
+</p>
 
 ### Match history
 - **Log Game** saves the game. **History** shows every logged game, newest first.
@@ -183,9 +205,10 @@ Keep the `app` folder together. `app/index.html` needs the `css`, `js`, and `ima
 1. Lay the tablet flat in the middle of the table, in portrait.
 2. Tap **2P**, **3P**, or **4P** on the center bar. For 4P, pick **Ends**, **Sides**, or **Around** to match where everyone sits.
 3. Each player taps **Choose commander** on their card, types part of the commander's name, and picks it. Or tap your seat name to type your own name instead.
+4. Want just life totals? Tap **Simple**. You can switch at any time, even mid-game.
 
 **During the game**
-- **Life:** tap the right side of your life total to gain, the left side to lose.
+- **Life:** tap the right side of your life total to gain, the left side to lose. In **Simple**, tap the top half of your seat to gain and the bottom half to lose.
 - **Commander damage:** on the card of the player who took the damage, use `+` on the row for the commander that dealt it. Their life drops by the same amount.
 - **Commander tax:** tap `+` on **Tax** each time you recast your commander from the command zone.
 - **Monarch:** tap the crown on whoever becomes the monarch.
@@ -401,6 +424,7 @@ Any current browser works: Chrome or Edge 105+, Safari 16+ (iPadOS 16+), Firefox
 - **One commander per player.** Partners and backgrounds don't get their own art, damage rows, or tax counter yet.
 - **Other counters** (poison, energy, experience, the initiative) aren't tracked yet.
 - **Tablet only, portrait only.** Phones aren't supported, and landscape isn't tuned yet.
+- **Undoing I'm Dead in Simple mode.** A seat marked dead stays dimmed in Simple, and its **Undo** button is hidden. Turn Simple off to undo it.
 - **Long names.** Long commander names are shortened with "…" when space is tight, mostly in the 4P Ends layout.
 - **Import doesn't skip duplicates.** Importing the same file twice adds those games twice.
 - **History stays on one device.** Use Export / Import to move it.
