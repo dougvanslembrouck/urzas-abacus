@@ -279,6 +279,41 @@
     .demo-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 0; font-size: 0.82rem; color: var(--app-muted); }
     .demo-foot button { background: none; border: 0; color: #b6b0ff; font: 600 0.82rem var(--font); cursor: pointer; padding: 4px; }
 
+    /* ---------- Simple mode band: black and white, like the mode itself ---------- */
+    .simple-band { background: #000; color: #fff; }
+    .simple-band h2 { color: #fff; }
+    .simple-band .copy > p, .simple-band .ticks li { color: #a8a8a8; }
+    .simple-band .ticks b { color: #fff; }
+    .simple-band .ticks li::before { background: #fff; box-shadow: none; }
+    .simple-band .copy a { color: #fff; }
+    .simple-demo { justify-self: center; width: 100%; max-width: 400px; }
+    .simple-tablet {
+      position: relative; aspect-ratio: 820 / 1180; background: #000;
+      border: 10px solid #1d1d1d; border-radius: 30px; overflow: hidden;
+      box-shadow: 0 0 0 1px #333, 0 40px 90px -30px rgba(255,255,255,0.12);
+      display: grid; grid-template: 1fr 1fr / 1fr 1fr;
+    }
+    .simple-seat { position: relative; display: flex; flex-direction: column; border: 0.5px solid #2a2a2a; container-type: inline-size; }
+    .simple-seat.flip { transform: rotate(180deg); }
+    .simple-seat button { flex: 1; background: transparent; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .simple-seat button:hover { background: rgba(255,255,255,0.04); }
+    .simple-seat button:active { background: rgba(255,255,255,0.08); }
+    .simple-seat button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+    .simple-seat output { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 700 40cqw/1 var(--font); font-variant-numeric: tabular-nums; color: #fff; }
+    .simple-bar {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: flex; gap: 3px; align-items: center; padding: 4px 6px; border-radius: 99px;
+      background: rgba(15,18,25,0.95); border: 1px solid #1b1f2b; pointer-events: none;
+      font: 700 clamp(5px, 1.5vw, 7px)/1 var(--font); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+    }
+    .simple-bar span { padding: 4px 5px; border-radius: 99px; color: #79889b; }
+    .simple-bar .r { color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .simple-bar .l { color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .simple-bar .h { color: #3b82f6; border: 1px solid rgba(59,130,246,0.3); }
+    .simple-bar .on { background: #fff; color: #000; }
+    .simple-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 4px 0; font-size: 0.82rem; color: #8a8a8a; }
+    .simple-foot button { background: none; border: 0; color: #fff; font: 600 0.82rem var(--font); cursor: pointer; padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
+
     /* ---------- Commander mock ---------- */
     .cmd-mock { display: grid; gap: 16px; max-width: 470px; justify-self: center; width: 100%; }
     .search-mock { background: #0b0d11; border-radius: 18px; padding: 14px; color: #fff; box-shadow: 0 30px 60px -24px rgba(18,20,42,0.5); }
@@ -566,6 +601,7 @@
         <span class="label">Urza's Abacus</span>
         <a class="link" href="#layouts">Layouts</a>
         <a class="link" href="#life">Life and damage</a>
+        <a class="link" href="#simple">Simple</a>
         <a class="link" href="#commanders">Commanders</a>
         <a class="link" href="#table">Tax and monarch</a>
         <a class="link" href="#history">History</a>
@@ -625,7 +661,7 @@
             <li><b>21 turns the row red.</b> A pulsing warning means someone has taken lethal damage from one commander.</li>
             <li><b>Everyone starts at 40.</b> Life can go below zero, and fast tapping never zooms the page.</li>
             <li><b>I'm Dead</b> greys out a knocked-out player's card. It becomes <b>Undo</b> in case of a mis-tap.</li>
-            <li><b>Just want life totals?</b> Tap <b>Simple</b> on the center bar for big white numbers on black. Tap the top of a seat to gain life, the bottom to lose it, and tap Simple again to bring everything back.</li>
+            <li><b>Just want life totals?</b> Try <a href="#simple">Simple mode</a>: big white numbers on black, nothing else.</li>
           </ul>
         </div>
         <div class="demo" aria-label="Try a player card">
@@ -655,7 +691,49 @@
     </section>
 
     <!-- ===== Commanders ===== -->
-    <section class="block" id="commanders" aria-labelledby="cmd-title" style="padding-top:0">
+    <!-- ===== Simple mode (black band) ===== -->
+    <section class="block simple-band" id="simple" aria-labelledby="simple-title">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <h2 id="simple-title">Simple: just the numbers</h2>
+          <p>Some nights the pod only wants life totals. Tap <b>Simple</b> on the center bar and every seat becomes one big white number on black. Try it on the tablet here.</p>
+          <ul class="ticks">
+            <li><b>Top half gains, bottom half loses.</b> "Top" is the top as each player sees it, so it works on every seat, even the upside-down and sideways ones.</li>
+            <li><b>Works in every layout:</b> 2P, 3P, and all three <a href="#layouts">4P layouts</a>.</li>
+            <li><b>Nothing is lost.</b> Commanders, damage, tax and names are only hidden. Tap Simple again and the full cards come back.</li>
+            <li><b>Remembered on the tablet,</b> and Log Game still records the game as usual.</li>
+          </ul>
+        </div>
+        <div class="simple-demo" aria-label="Try Simple mode">
+          <div class="simple-tablet">
+            <div class="simple-seat flip">
+              <button type="button" data-simple="1" aria-label="Seat 1: gain 1 life"></button>
+              <button type="button" data-simple="-1" aria-label="Seat 1: lose 1 life"></button>
+              <output aria-live="polite" data-start="32">32</output>
+            </div>
+            <div class="simple-seat flip">
+              <button type="button" data-simple="1" aria-label="Seat 2: gain 1 life"></button>
+              <button type="button" data-simple="-1" aria-label="Seat 2: lose 1 life"></button>
+              <output aria-live="polite" data-start="27">27</output>
+            </div>
+            <div class="simple-seat">
+              <button type="button" data-simple="1" aria-label="Seat 3: gain 1 life"></button>
+              <button type="button" data-simple="-1" aria-label="Seat 3: lose 1 life"></button>
+              <output aria-live="polite" data-start="18">18</output>
+            </div>
+            <div class="simple-seat">
+              <button type="button" data-simple="1" aria-label="Seat 4: gain 1 life"></button>
+              <button type="button" data-simple="-1" aria-label="Seat 4: lose 1 life"></button>
+              <output aria-live="polite" data-start="39">39</output>
+            </div>
+            <div class="simple-bar" aria-hidden="true"><span>2P</span><span>3P</span><span>4P</span><span class="r">Reset</span><span class="l">Log game</span><span class="h">History</span><span class="on">Simple</span></div>
+          </div>
+          <div class="simple-foot"><span>Tap the top or bottom of any seat.</span><button type="button" id="simple-reset">Reset</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="commanders" aria-labelledby="cmd-title">
       <div class="wrap split reverse">
         <div class="copy">
           <h2 id="cmd-title">Your commander, on your seat</h2>
@@ -1233,6 +1311,16 @@
             submit.disabled = false; submit.textContent = 'Claim my free pack';
           }
         });
+      })();
+
+      /* ---- Simple mode demo ---- */
+      (() => {
+        const outs = Array.from(document.querySelectorAll('.simple-seat output'));
+        document.querySelectorAll('.simple-seat button').forEach(btn => btn.addEventListener('click', () => {
+          const out = btn.parentElement.querySelector('output');
+          out.textContent = Number(out.textContent) + Number(btn.dataset.simple);
+        }));
+        document.getElementById('simple-reset').addEventListener('click', () => outs.forEach(o => { o.textContent = o.dataset.start; }));
       })();
 
       /* ---- Highlight the section in view ---- */
