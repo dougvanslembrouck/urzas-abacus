@@ -16,7 +16,7 @@ No app store, no account, no build step. Open `app/index.html` and play.
 **Website:** https://dougvanslembrouck.github.io/urzas-abacus/
 
 <p align="center">
-  <img src="images/screenshots/tablet-4p.jpg" alt="Four-player game on a tablet: T'Challa, Frodo, The Thing and Sauron as commanders, with the control bar in the center" width="520">
+  <img src="images/screenshots/tablet-4p-lands.jpg" alt="Four-player game in the Ends layout: Mountain, Plains and Forest land backgrounds with commander damage rows, the control bar in the center, and one seat's commander search open with the five land choices" width="720">
 </p>
 
 ---
