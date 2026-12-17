@@ -6,7 +6,7 @@ It handles life, commander damage, commander tax, the monarch, and eliminations 
 
 No app store, no account, no build step. Open `app/index.html` and play.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-blue)
+![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Players: 2–4](https://img.shields.io/badge/players-2%E2%80%934-purple)
@@ -141,6 +141,12 @@ In **Sides** and **Around**, the center bar turns to lie along the middle seam, 
 - **Reset** (with a confirmation) sets everyone back to 40, clears commander damage and tax, removes the monarch, and revives eliminated players.
 - Names, commanders, and the layout stay, so the same pod can start the next game right away.
 
+### Simple mode
+- **Simple** on the center bar turns every seat into just its life total: a big white number on black, nothing else.
+- Tap the **top half** of a seat to gain 1 life and the **bottom half** to lose 1. Seats still face their players in every layout.
+- Everything else is only hidden. Tap **Simple** again and commanders, damage, tax and names are all still there. **Clear Commanders** is hidden while Simple is on.
+- The tablet remembers whether Simple was on.
+
 ### Match history
 - **Log Game** saves the game. **History** shows every logged game, newest first.
 - **Export JSON**, **Import JSON**, and **Clear All** let you back up or move your history. See [Match history](#match-history).
@@ -203,6 +209,7 @@ Keep the `app` folder together. `app/index.html` needs the `css`, `js`, and `ima
 | Center bar | **Clear Commanders** | Sets every seat back to its land background (after confirming) |
 | Center bar | **Log Game** | Saves the current game to match history |
 | Center bar | **History** | Opens match history |
+| Center bar | **Simple** | Shows only life totals, white on black; tap again for the full cards |
 | Card header | **Name** | Tap to type a player name |
 | Card header | **Book** | Flips the card to the Lore of this seat's land |
 | Card header | **Crown** | Makes this player the monarch, or removes it |
@@ -339,7 +346,8 @@ The app follows a **Model–View–Controller** pattern with each kind of file i
 │   │   ├── player-card.css           card, themes, life, monarch, tax, commander damage
 │   │   ├── commander-picker.css      commander search overlay
 │   │   ├── hud.css                   centered control bar and 4P layout chooser
-│   │   └── history.css               match history panel
+│   │   ├── history.css               match history panel
+│   │   └── simple.css                Simple mode: life totals only, white on black
 │   ├── js/
 │   │   ├── config.js               Rules and seat setup
 │   │   ├── utils/                  Event emitter, safe storage, DOM helpers, mana pips

@@ -95,7 +95,7 @@ Views build their elements from the `<template>` blocks in `index.html` and use 
 | `BoardView` | `#board` | creates one `PlayerCardView` per seat |
 | `PlayerCardView` | one `.player-card` | `onLife`, `onCommanderDamage`, `onToggleDead`, `onToggleMonarch`, `onTax`, `onNameInput`, `onOpenPicker`, `onLore` |
 | `CommanderPickerView` | the picker inside a card | `onQuery`, `onPick(name, colors)`, `onClose` |
-| `HudView` | `#hud` and `#layout-chooser` | `onPlayerCount`, `onFourPlayers`, `onFourPlayerLayout`, `onReset`, `onLogGame`, `onOpenHistory` |
+| `HudView` | `#hud` and `#layout-chooser` | `onPlayerCount`, `onFourPlayers`, `onFourPlayerLayout`, `onReset`, `onClearCommanders`, `onLogGame`, `onOpenHistory`, `onToggleSimple` |
 | `HistoryView` | `#history-panel` | `onExport`, `onImportFile`, `onClear`, `onClose` |
 
 `render()` redraws a view from the model and is safe to call after every change. It never overwrites a name the player is in the middle of typing, and it only reloads commander art when the commander changes. `PlayerCardView` preloads commander art and keeps the land background if the image fails to load.
@@ -126,6 +126,7 @@ Two details worth knowing:
 - **Container queries.** Each card is a size container. The life total uses `cqw` units so it scales with the card.
 - **Tablet only.** The app is designed for a portrait tablet. There are no phone-specific rules.
 - **Layouts.** `BoardView` sets `data-players` and `data-layout` on the board (`2`, `3`, `ends`, `sides`, `around`). `ends`, 2P and 3P are CSS grids with seats turned 180°. `sides` and `around` turn cards 90°: since a grid cell can't swap its width and height, those cards are positioned absolutely on the board, sized to what they'll be once turned (`--w`, `--h` from `vw`/`vh`), centered on their cell (`--cx`, `--cy`), and rotated (`--rot`). In `around`, the top and bottom bands switch to a two-column grid: life on the left, commander damage on the right.
+- **Simple mode is a display switch.** `GameModel.setSimple()` saves the choice; `BoardView` and `HudView` copy it onto the board and bar as `data-simple`, and `css/simple.css` hides everything on each card except the life total and stacks the life zones (top gains, bottom loses). No game data changes.
 - **The bar follows the seam.** `HudView` copies the layout onto the bar, and in `sides` / `around` it turns 90° to lie along the vertical seam that every sideways card's top edge faces. The 4P chooser lives outside the bar so it never turns, and its diagrams always match the tablet.
 - **The centered bar.** `--hud-height` is defined in `hud.css`. Cards and the commander picker add half of it to their top padding, because every card's top edge faces the center of the table.
 
@@ -144,6 +145,7 @@ config → utils → models → views → controllers → app
 | `edh_match_history` | Array of match records (format in the README) |
 | `urzas_abacus_4p_layout` | The chosen 4P layout: `"ends"`, `"sides"` or `"around"` (v2.1.1+) |
 | `urzas_abacus_seat_lands` | Each seat's land: `{ "1": "mountain", "2": "plains", "3": "forest", "4": "island" }` (v2.2.0+) |
+| `urzas_abacus_simple` | `true` while Simple mode is on (v2.3.0+) |
 | `edh_player_commanders` | `{ "1": { "name": "Kirk, Commanding Officer", "scryfallId": "245d0430-…", "artist": "Cliff Nielsen", "colors": "RW", "art": "https://cards.scryfall.io/art_crop/…" }, "2": null, … }` |
 
 The two `edh_` keys are the same as in v1.x, and were kept through the rename to Urza's Abacus so nobody loses data. The JavaScript namespace is still `EDH` for the same reason: it's internal and renaming it would only add risk. v2.0 saved commanders as plain names; v2.1 reads those and looks them up on Scryfall once, then saves the full object.

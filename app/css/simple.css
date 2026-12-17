@@ -1,0 +1,51 @@
+/* =========================================================
+   simple.css: Simple mode (v2.3.0)
+   Each seat shows only its life total, white on black.
+   Tap the top half of a seat to gain 1 life, the bottom
+   half to lose 1. Everything else on the card is hidden,
+   not cleared, and comes back when Simple is turned off.
+   Loaded last so it wins over the layout and card rules.
+   ========================================================= */
+
+.board[data-simple="true"] { background: #000000; }
+
+.board[data-simple="true"] .player-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #000000;
+  border-color: #2a2a2a;
+}
+
+/* Hide everything on the card except the life total */
+.board[data-simple="true"] .player-card > :not(.life-engine) { display: none !important; }
+
+/* The life total fills the seat: top half gains, bottom half loses */
+.board[data-simple="true"] .player-card .life-engine {
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+.board[data-simple="true"] .life-zone { flex: 1 1 50%; padding: 0; }
+.board[data-simple="true"] .life-zone-plus  { order: -1; }   /* top */
+.board[data-simple="true"] .life-zone-minus { order: 1; }    /* bottom */
+.board[data-simple="true"] .life-zone:active { background-color: rgba(255, 255, 255, 0.06); }
+.board[data-simple="true"] .life-zone-hint { display: none; }
+
+.board[data-simple="true"] .life-val {
+  color: #ffffff;
+  text-shadow: none;
+  font-size: min(15rem, 40cqw);
+  font-weight: 700;
+}
+/* The 4P "around" top and bottom bands are wide and short */
+.board[data-simple="true"][data-layout="around"] :is([data-seat="1"], [data-seat="3"]) .life-val { font-size: min(13rem, 40cqw); }
+
+/* A seat marked dead before Simple was turned on stays dimmed */
+.board[data-simple="true"] .player-card.is-eliminated { background: #000000 !important; opacity: 0.3; }
+
+/* Control bar: Simple lights up while on; Clear Commanders has nothing to do */
+.hud-btn.btn-simple { color: #e5e7eb; border: 1px solid rgba(255, 255, 255, 0.3); }
+.hud-btn.btn-simple.active { background: #ffffff; color: #000000; border-color: #ffffff; }
+.hud-controller-bar[data-simple="true"] .btn-lands { display: none; }

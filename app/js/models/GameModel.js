@@ -21,6 +21,8 @@
       this.fourPlayerLayout = this.hasChosenFourPlayerLayout ? savedLayout : config.DEFAULT_FOUR_PLAYER_LAYOUT;
       this.monarchId = null;
       this.players = {};
+      // Simple mode: each seat shows only its life total (remembered on this device)
+      this.simple = storage.readJSON(config.STORAGE_KEYS.simple, false) === true;
 
       const savedLands = storage.readJSON(config.STORAGE_KEYS.seatLands, {}) || {};
       config.SEATS.forEach(seat => {
@@ -193,6 +195,13 @@
     clearAllCommanders() {
       Object.values(this.players).forEach(p => this._applyCommander(p.id, null));
       this._saveCommanderChoices();
+      this._changed();
+    }
+
+    /** Simple mode on or off. Only the display changes: commanders, damage and names stay. */
+    setSimple(on) {
+      this.simple = Boolean(on);
+      this.storage.writeJSON(this.config.STORAGE_KEYS.simple, this.simple);
       this._changed();
     }
 

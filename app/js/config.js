@@ -8,7 +8,7 @@
 
   EDH.config = Object.freeze({
     APP_NAME: "Urza's Abacus",
-    VERSION: '2.2.1',
+    VERSION: '2.3.0',
 
     STARTING_LIFE: 40,
     LETHAL_COMMANDER_DAMAGE: 21,
@@ -51,7 +51,8 @@
       history: 'edh_match_history',          // kept from v1.x (before the Urza's Abacus name) so saved data still loads
       commanders: 'edh_player_commanders',
       fourPlayerLayout: 'urzas_abacus_4p_layout',   // remembered 4P layout choice (v2.1.1+)
-      seatLands: 'urzas_abacus_seat_lands'          // each seat's land background (v2.2.0+)
+      seatLands: 'urzas_abacus_seat_lands',         // each seat's land background (v2.2.0+)
+      simple: 'urzas_abacus_simple'                 // Simple mode on or off (v2.3.0+)
     }),
 
     // Commander search runs live against Scryfall (https://scryfall.com/docs/api)

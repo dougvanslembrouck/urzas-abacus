@@ -36,7 +36,8 @@
           this.model.setFourPlayerLayout(layoutId);
         },
         onReset: () => this.resetGame(),
-        onClearCommanders: () => this.clearCommanders()
+        onClearCommanders: () => this.clearCommanders(),
+        onToggleSimple: () => this.toggleSimple()
       });
 
       this.model.on('change', () => this.render());
@@ -61,6 +62,18 @@
       return card.openLore(this.model.config.LANDS[landId], this.lore.forLand(landId));
     }
 
+    /** Simple mode: every seat shows only its life total, white on black. */
+    toggleSimple() {
+      const turningOn = !this.model.simple;
+      if (turningOn) {
+        // Put away anything open on the cards, so it isn't waiting when Simple is turned off
+        this.board.forEachCard(card => { if (card.isLoreOpen) card.closeLore(); });
+        this.board.el.querySelectorAll('.commander-picker.open').forEach(picker => picker.classList.remove('open'));
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      }
+      this.model.setSimple(turningOn);
+    }
+
     clearCommanders() {
       if (!this.model.hasAnyCommander) {
         EDH.dom.notify('Every seat is already showing its land background.');
@@ -79,7 +92,7 @@
 
     render() {
       this.board.render(this.model, this.artUrlFor);
-      this.hud.render(this.model.playerCount, this.model.layout, this.model.fourPlayerLayout);
+      this.hud.render(this.model.playerCount, this.model.layout, this.model.fourPlayerLayout, this.model.simple);
     }
   }
 

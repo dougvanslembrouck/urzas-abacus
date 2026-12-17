@@ -29,6 +29,7 @@
     render(model, artUrlFor) {
       this.el.dataset.players = model.playerCount;
       this.el.dataset.layout = model.layout;
+      this.el.dataset.simple = String(model.simple);   // css/simple.css hides everything but life
       this.forEachCard(card => card.render(model, artUrlFor));
     }
   }

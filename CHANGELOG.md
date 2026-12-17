@@ -2,6 +2,14 @@
 
 All notable changes to Urza's Abacus (called the NJA EDH Pod Life Tracker up to v2.1.0). Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] – 2026-12-17
+
+### Added
+- **Simple mode.** A **Simple** button on the center bar, next to **History**, turns every seat into just its life total: a big white number on black. Tap the top half of a seat to gain 1 life and the bottom half to lose 1. Each seat still faces its player in every layout (2P, 3P, and the Ends, Sides and Around 4P layouts).
+- Simple hides everything else on the cards (names, commander art and land backgrounds, commander damage, tax, color pips, monarch, Lore, I'm Dead) and hides **Clear Commanders** on the center bar. Nothing is cleared: tap **Simple** again and it all comes back.
+- The tablet remembers whether Simple was on.
+- **Log Game** still works in Simple and records the game as usual, including commanders and damage from before Simple was turned on.
+
 ## [2.2.1] – 2026-11-20
 
 ### Fixed
@@ -129,6 +137,7 @@ First release.
 - Match history with winners, plus JSON export, import, and clear.
 - Basic-land backgrounds (Plains, Mountain, Forest, Swamp) for the four seats.
 
+[2.3.0]: https://github.com/dougvanslembrouck/urzas-abacus/releases/tag/v2.3.0
 [2.2.1]: https://github.com/dougvanslembrouck/urzas-abacus/releases/tag/v2.2.1
 [2.2.0]: https://github.com/dougvanslembrouck/urzas-abacus/releases/tag/v2.2.0
 [2.1.1]: https://github.com/dougvanslembrouck/urzas-abacus/releases/tag/v2.1.1

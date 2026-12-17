@@ -53,6 +53,7 @@
       this.handlers = {};
       this.countButtons = Array.from(element.querySelectorAll('[data-players]'));
       this.fourButton = element.querySelector('[data-players="4"]');
+      this.simpleButton = element.querySelector('[data-action="simple"]');
       this.chooser = chooser;
       this._swallowNextClick = false;
 
@@ -84,6 +85,7 @@
           case 'clear-commanders': return this._call('onClearCommanders');
           case 'log-game':     return this._call('onLogGame');
           case 'open-history': return this._call('onOpenHistory');
+          case 'simple':       return this._call('onToggleSimple');
           default:             return undefined;
         }
       });
@@ -106,7 +108,7 @@
       });
     }
 
-    /** handlers: { onPlayerCount(n), onFourPlayers(), onFourPlayerLayout(id), onReset(), onClearCommanders(), onLogGame(), onOpenHistory() } */
+    /** handlers: { onPlayerCount(n), onFourPlayers(), onFourPlayerLayout(id), onReset(), onClearCommanders(), onLogGame(), onOpenHistory(), onToggleSimple() } */
     bind(handlers) {
       Object.assign(this.handlers, handlers);
     }
@@ -130,8 +132,12 @@
      * @param {number} playerCount
      * @param {string} layout  the board's layout: '2', '3', 'ends', 'sides' or 'around'
      * @param {string} fourPlayerLayout  the remembered 4P layout (marked in the chooser)
+     * @param {boolean} simple  Simple mode is on
      */
-    render(playerCount, layout, fourPlayerLayout) {
+    render(playerCount, layout, fourPlayerLayout, simple) {
+      this.el.dataset.simple = String(Boolean(simple));   // Simple hides Clear Commanders
+      this.simpleButton.classList.toggle('active', Boolean(simple));
+      this.simpleButton.setAttribute('aria-pressed', String(Boolean(simple)));
       this.el.dataset.layout = layout;        // the bar turns to lie along the seam in sideways layouts
       this.chooser.dataset.layout = layout;   // ...and the chooser moves so it doesn't cover the bar
       this.countButtons.forEach(button => {
